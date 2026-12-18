@@ -99,8 +99,9 @@ the published pose as an experiment for bench and SITL work, not as a flight-rea
 
 ## What Is Still a Stub
 
-- [`src/sensors/realsense_capture.py`](../src/sensors/realsense_capture.py): live RGB, depth, and
-  calibrated-intrinsics acquisition from the D435i. It needs the hardware to implement and test.
+- [`src/sensors/realsense_capture.py`](../src/sensors/realsense_capture.py) is implemented (colour,
+  aligned depth, factory intrinsics) but has not been run on a D435i yet. Test it with
+  [realsense_target_tracking.md](realsense_target_tracking.md).
 - The live loop does not yet call `GPSFusion`/`MAVLinkPublisher` itself: there is no live GPS
   reader. `--gps-csv` covers recorded flights; wiring a live MAVLink GPS feed into the loop is the next step.
 

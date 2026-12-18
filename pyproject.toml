@@ -23,6 +23,9 @@ drone = [
     "pyserial>=3.5",
     "pymavlink>=2.4.0",
 ]
+realsense = [
+    "pyrealsense2",
+]
 dev = [
     "pytest>=7.0",
     "pytest-cov",
@@ -32,6 +35,7 @@ dev = [
 eyemap-run = "main:main"
 eyemap-vkitti = "scripts.run_vkitti:main"
 eyemap-evaluate = "src.mvp.evaluate:main"
+eyemap-target3d = "scripts.track_target_3d:main"
 
 [tool.setuptools]
 py-modules = ["main"]

@@ -52,7 +52,7 @@ python -m pytest tests/
 
 ## Priority Contributions Needed
 
-1. RealSenseCapture implementation (`src/sensors/realsense_capture.py`)
+1. RealSenseCapture hardware testing (`src/sensors/realsense_capture.py`, `eyemap-target3d`)
 2. `GPSFusion.estimate_scale` (`src/integration/gps_fusion.py`)
 3. `MAVLinkPublisher.connect` and `send_vision_position_estimate`
 4. Jetson Orin deployment testing

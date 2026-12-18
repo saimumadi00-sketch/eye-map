@@ -11,7 +11,8 @@
 
 ### v0.2 — Drone Sensor Integration
 
-- [ ] RealSenseCapture implementation
+- [x] RealSenseCapture implementation (colour + aligned depth; not yet run on hardware)
+- [x] Depth-to-3D target tracking desk test (`eyemap-target3d`, see docs/realsense_target_tracking.md)
 - [x] GPS scale fusion (offline via `--gps-csv`; live GPS feed into the loop still open)
 - [x] MAVLink publisher for ArduPilot (tested against a pymavlink peer; not yet on hardware)
 - [x] MAVLink publisher for PX4 (same message; note PX4's 30-50 Hz rate requirement)
@@ -41,5 +42,7 @@
 ### v0.5 — Autonomous Navigation
 
 - [ ] Dense depth map from RealSense
-- [ ] Obstacle detection layer
+- [x] Obstacle detection layer (per-frame depth occupancy grid, `src/objects/occupancy.py`)
+- [x] PID follow controller producing PX4 body velocity setpoints (`src/integration/follow_controller.py`)
+- [ ] Send follow setpoints via MAVSDK offboard (SITL, then hardware)
 - [ ] Waypoint-based mapping mission

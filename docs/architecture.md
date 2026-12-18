@@ -30,13 +30,16 @@ Exporter [IMPLEMENTED: exporter.py]
 Evaluator [IMPLEMENTED: mvp/evaluate.py]
 
 Drone hardware sidecars:
-  RealSenseCapture [STUB] -> Camera Input
+  RealSenseCapture [IMPLEMENTED: sensors/realsense_capture.py] -> colour + aligned metric depth
   GPSFusion [IMPLEMENTED: integration/gps_fusion.py] -------> metric scale + ENU georeference
   MAVLinkPublisher [IMPLEMENTED: integration/mavlink_publisher.py] -> flight controller output
 
 Object layer (see docs/objects.md):
   OnnxDetector [IMPLEMENTED: objects/detector.py] ----> labelled boxes (optional, needs an ONNX model)
   ObjectTracker [IMPLEMENTED: objects/directions.py] -> ids, direction from the camera, motion
+  target3d [IMPLEMENTED: objects/target3d.py] -> box + depth -> metric 3D target, Kalman-smoothed
+  occupancy [IMPLEMENTED: objects/occupancy.py] -> depth -> 10 m local occupancy grid, obstacle ahead
+  FollowController [IMPLEMENTED: integration/follow_controller.py] -> PID standoff/yaw velocity setpoints (not sent yet)
   cluster_map_points [IMPLEMENTED: objects/clusters.py] -> obstacles/structures from the sparse map
   draw_layout [IMPLEMENTED: objects/layout.py] -------> top-down layout image
   SceneAnalyzer [IMPLEMENTED: objects/scene.py] ------> glue + scene.json / CSV exports
